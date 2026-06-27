@@ -1,0 +1,167 @@
+
+<html>
+
+<!-- Mirrored from speedtesting.herokuapp.com/peviewer/viewer/?fileId= by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 27 Jun 2026 14:11:01 GMT -->
+<!-- Added by HTTrack --><meta http-equiv="content-type" content="text/html;charset=UTF-8" /><!-- /Added by HTTrack -->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">			
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>EXE/DLL PE Viewer and Editor</title>
+<meta name="google" content="notranslate">
+<meta name="description" content="This app lets you open, view and edit a variety of different 32 bit Windows executable file types such as EXE, DLL and ActiveX. Find out what functions are exported and what offset the functions start execution. You can open files to view from your computer and your Google Drive.">
+<meta name="keywords" content="pe viewer, pe resource editor, pe explorer, online pe viewer, online exe pe viewer, online dll pe viewer, exe pe viewer for google drive">
+
+<style>
+body,table,td {
+	font-size:14px;
+    font-family: Arial, Helvetica, sans-serif; /*Trebuchet MS, Tahoma, Verdana*/
+}
+body{
+	margin:0;
+}
+A:link    {color:#0000ff;text-decoration:none;}
+A:visited {color:#0000ff;text-decoration:none;}
+A:active  {color:#0000ff;text-decoration:underline;}
+A:hover  {color:#0000ff;text-decoration:underline;}
+</style>
+</head>
+<body bgcolor="">
+
+<table id="desc" style="margin-left:5px;margin-top:10px;width:750px;">
+<tr><td>
+<a href="../index.html" target="_top" title="Go Home"><font style="font-family:Verdana, Arial;font-size:26px;font-weight:bold;color:green">EXE/DLL PE Viewer and Editor</font></a>
+<tr><td height=10>
+<tr><td>
+This app lets you open, view and edit a variety of different 32 bit Windows executable file types such as EXE, DLL and ActiveX.<br>
+PE Viewer is handy and user friendly tool for viewing PE structures. It has editing feature to modify PE resource.<br>
+Use the tool to view Imported DLL's and functions of any Windows 32 bit files.
+Find out what functions are exported and what offset the functions start execution.
+This could be a great tool for beginners who want to learn PE file structure.<br>
+This app only works locally without going through the server. It allow you to view and edit instantly Windows executable file.
+You can open files to view from your computer and your Google Drive.<br>
+Supports Chrome, IE10+, Firefox, Edge<br>
+Supported Formats: exe, dll, ocx, scr, cpl, sys, bpl, dpl...
+<br>
+
+<tr><td>
+<tr><td>
+<script type="text/javascript">
+    google_ad_client = "ca-pub-1113541014872557";
+    google_ad_slot = "6772419500";
+    google_ad_width = 728;
+    google_ad_height = 90;
+</script>
+<script type="text/javascript"
+src="../../../pagead2.googlesyndication.com/pagead/f.txt">
+</script>
+
+<tr><td>
+<style>
+#holder { border: 5px dashed #ccc; width: 650px; height: 65px; margin: 2px;}
+#holder.hover { border: 5px dashed #333; }
+</style>
+<div id="holder"><table width=100% height=100%><tr><td align=center valign=middle><font style="font-size:19px;">Drop a file here.</font></table></div>
+<div id="dfile1" style="display:inline"></div> <button id='btn_reloadfile1' disabled=true title="Reopen a last selected file">Reload</button>
+<script>document.getElementById("dfile1").innerHTML='<input type="file" id="fileload1" style="width:238px" name="files[]">';</script>			
+
+<tr><td>
+<tr><td>
+<br>
+<a href="#" onclick="proc_sample('ssleay32.dll');return false">Sample DLL File (ssleay32.dll)</a><br>
+
+<br>2026, EXE/DLL PE Viewer and Editor</table>
+
+<script>
+function _getid(id){
+	return document.getElementById(id);
+}
+function proc_sample(filename){
+	try{
+		var xhr = new XMLHttpRequest();
+		xhr.open('GET.html', "../sample/"+filename);
+		xhr.responseType = 'arraybuffer';
+	    xhr.onload = function(){
+			if(this.status == 200){
+				var blob = new Blob([this.response]);
+				if(parent && parent.proc_parse) parent.proc_parse(blob, filename, '');
+			}else{
+				var s="Error (status) " + this.status + "("+this.statusText+") occurred while receiving the file.";
+				alert(s);
+			}
+		};
+		xhr.onerror = function(e){      
+			var s="Error " + e.target.status + " occurred while receiving the file.";
+			alert(s);
+		};
+		xhr.send();
+	}catch(err){
+		alert(err+'\n\nor This browser does not support. Please upgrade your browser.');
+	}
+}
+
+var gfiles;
+function handleFileSelect(files){
+	_getid("btn_reloadfile1").disabled=true;
+	if(!window.FileReader || !window.XMLHttpRequest){
+		alert("This browser does not support.");
+		return;
+	}
+	if(files) gfiles=files;
+	if(!gfiles || gfiles.length==0) return;
+	for(var i = 0, f; f = gfiles[i]; i++){
+		var f=gfiles[i];
+		if(parent && parent.proc_parse) parent.proc_parse(f, f.name, f.type);
+		break;
+	}
+}
+function init2(){
+	_getid('fileload1').onchange=function(e){
+		if(!e || !e.target){
+			alert("This browser does not support.");
+			return;
+		}
+		handleFileSelect(e.target.files);
+	}
+	var holder = document.getElementById('holder');
+	holder.ondragover = function (e) { 
+		this.className = 'hover'; 
+		try{var ua=navigator.userAgent;
+			if(ua && ua.indexOf("Chrome")>=0){					
+				if(e.originalEvent) e = e.originalEvent;
+				if(e.dataTransfer){
+					var b = e.dataTransfer.effectAllowed;
+					e.dataTransfer.dropEffect = ('move' === b || 'linkMove' === b) ? 'move' : 'copy';
+				}
+			}
+		}catch(err){}
+		return false; 
+	};
+	holder.ondragend = function () { this.className = ''; return false; };
+	holder.ondrop = function (e) {
+		this.className = '';
+		e.preventDefault();				
+		handleFileSelect(e.dataTransfer.files);
+		return false;
+	};
+	_getid("btn_reloadfile1").onclick=function(){
+		handleFileSelect();
+	}	
+	var a=_getid('fileload1');
+	a.setAttribute("accept",".exe, .dll, .ocx, .scr, .cpl, .sys, .bpl, .dpl");
+}
+init2();
+</script>
+
+<script>
+if(self===top){
+	top.location='../index.html';
+}
+</script>
+<script src="../../../storage.googleapis.com/app0126/js/compat2.js"></script>
+<script>init_compat201912_a();</script>
+
+</body>
+
+<!-- Mirrored from speedtesting.herokuapp.com/peviewer/viewer/?fileId= by HTTrack Website Copier/3.x [XR&CO'2014], Sat, 27 Jun 2026 14:11:04 GMT -->
+</html>
+
